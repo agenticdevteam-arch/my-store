@@ -43,6 +43,8 @@ bun run dev
 | `app/page.tsx` | หน้าร้าน |
 | `app/api/[[...slugs]]/route.ts` | ประตูที่ Next ส่ง request ใต้ `/api/*` ต่อให้ Elysia |
 | `server/app.ts` | API ทั้งหมดของร้าน (Elysia) |
+| `server/products.ts` | API สินค้า |
+| `db/` | ตาราง (`schema.ts`) · การเชื่อม database (`index.ts`) · ข้อมูลตั้งต้น (`seed.ts`) |
 | `lib/` | type, ฟังก์ชันแปลงเงิน, ข้อมูลจำลอง |
 | `components/` | หน้าตาของร้าน (`ui/` มาจาก shadcn) |
 
@@ -54,6 +56,7 @@ bun run dev
 | --- | --- |
 | `cp-0` | หน้าร้านจากข้อมูลจำลอง + `/api/health` |
 | `cp-1` | + เฉลยแล็บครั้งที่ 1 (`db/lab1.sql`) |
+| `cp-2` | + ตารางเป็นโค้ด (Drizzle) + API สินค้า `/api/products` |
 
 พิมพ์ทีละบรรทัด (ใช้ได้ทั้ง macOS และ Windows) — ตัวอย่างนี้กระโดดไป `cp-1` ถ้าเป็นครั้งอื่นให้เปลี่ยนเลขทั้งสองที่
 
@@ -75,4 +78,6 @@ bun install
 | --- | --- |
 | `bun run dev` | รันตอนพัฒนา |
 | `bun run build` | build สำหรับ production |
-| `bun test` | รัน test |
+| `bun run db:push` | สร้าง/แก้ตารางใน database ให้ตรงกับ `db/schema.ts` |
+| `bun run db:seed` | ลบสินค้าเดิมแล้วใส่ชุดตั้งต้นใหม่ |
+| `bun test` | รัน test (ใช้ database ใน `.env.test` — ห้ามชี้ไป Neon ที่ใช้จริง เพราะ test ลบข้อมูลทิ้ง) |
